@@ -102,6 +102,14 @@ const en: Locale = {
     successMessage: "Password reset instructions have been sent to",
     backToLogin: "Back to login",
   },
+  emailConfirmed: {
+    title: "Email confirmed",
+    description:
+      "Your email has been successfully confirmed. You can now log in and start using Voopty.",
+    login: "Log in",
+    loginProblem: "Unable to log in?",
+    contactSupport: "Contact support",
+  },
   termsAndConditions: {
     eyebrow: "Terms of use",
     title:

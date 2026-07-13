@@ -25,6 +25,8 @@ export interface LanguageMenuProps {
 
 export interface PageHeaderProps extends PageProps {
   logoTo?: string;
+  showMenu?: boolean;
+  showBusinessLabel?: boolean;
 }
 
 export interface ChipCardProps {
