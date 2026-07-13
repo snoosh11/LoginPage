@@ -102,6 +102,14 @@ const ru: Locale = {
     successMessage: "Инструкция для сброса пароля отправлена на почту",
     backToLogin: "Вернуться ко входу",
   },
+  emailConfirmed: {
+    title: "Почта подтверждена",
+    description:
+      "E-mail успешно подтверждён. Теперь вы можете войти в систему и начать пользоваться Voopty.",
+    login: "Войти",
+    loginProblem: "Не удаётся войти?",
+    contactSupport: "Обратиться в поддержку",
+  },
   termsAndConditions: {
     eyebrow: "Условия использования",
     title:

@@ -77,14 +77,51 @@ const useStyles = makeStyles((theme) => ({
     display: "grid",
     gridTemplateColumns: "1fr",
     gap: theme.spacing(3),
-    alignItems: "start",
+    alignItems: "stretch",
     [theme.breakpoints.up("md")]: {
       gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
-      gap: theme.spacing(4),
+      columnGap: theme.spacing(4),
+      rowGap: theme.spacing(2),
     },
   },
   formColumn: {
     minWidth: 0,
+  },
+  inputColumn: {
+    display: "flex",
+    flexDirection: "column",
+    gap: theme.spacing(2),
+    minWidth: 0,
+  },
+  sourceColumn: {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    gap: theme.spacing(2),
+    minWidth: 0,
+  },
+  consentFields: {
+    minWidth: 0,
+    [theme.breakpoints.up("md")]: {
+      gridColumn: "1",
+    },
+  },
+  stackedTextField: {
+    marginTop: 0,
+    marginBottom: 0,
+  },
+  sourceQuestion: {
+    fontWeight: 700,
+    marginBottom: theme.spacing(0.5),
+  },
+  radioOption: {
+    minHeight: 32,
+  },
+  radioControl: {
+    padding: 4,
+  },
+  radioLabel: {
+    lineHeight: 1.35,
   },
   textField: {
     "& .MuiOutlinedInput-root": {
@@ -162,18 +199,50 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
 
       <form onSubmit={onSubmit}>
         <Box className={classes.formGrid}>
-          <Box className={classes.formColumn}>
-            <AppTextField className={classes.textField} name="schoolName" label={form.schoolName.label} placeholder={form.schoolName.placeholder} required />
-            <AppTextField className={classes.textField} name="email" label={form.email.label} type="email" placeholder={form.email.placeholder} required />
-            <AppTextField className={classes.textField} name="phone" label={form.phone.label} placeholder={form.phone.placeholder} required />
+          <Box className={`${classes.formColumn} ${classes.inputColumn}`}>
+            <AppTextField className={`${classes.textField} ${classes.stackedTextField}`} name="schoolName" label={form.schoolName.label} placeholder={form.schoolName.placeholder} required />
+            <AppTextField className={`${classes.textField} ${classes.stackedTextField}`} name="email" label={form.email.label} type="email" placeholder={form.email.placeholder} required />
+            <AppTextField className={`${classes.textField} ${classes.stackedTextField}`} name="phone" label={form.phone.label} placeholder={form.phone.placeholder} required />
             <AppTextField
-              className={classes.textField}
+              className={`${classes.textField} ${classes.stackedTextField}`}
               name="password"
               label={form.password.label}
               placeholder={form.password.placeholder}
               required
               passwordToggle
             />
+          </Box>
+
+          <Box className={`${classes.formColumn} ${classes.sourceColumn}`}>
+            <Box>
+              <Typography className={classes.sourceQuestion}>{form.sourceQuestion}</Typography>
+              <FormControl component="fieldset" style={{ width: "100%" }}>
+                <RadioGroup name="source" value={selectedSource} onChange={onSourceChange}>
+                  {form.sourceOptions.map((option) => (
+                    <FormControlLabel
+                      key={option.value}
+                      value={option.value}
+                      control={<Radio color="primary" className={classes.radioControl} />}
+                      label={<Typography className={classes.radioLabel}>{option.label}</Typography>}
+                      className={classes.radioOption}
+                      style={{ marginLeft: 0, marginRight: 0, width: "100%" }}
+                    />
+                  ))}
+                </RadioGroup>
+              </FormControl>
+            </Box>
+
+            {selectedSource === "other" && (
+              <AppTextField
+                className={`${classes.textField} ${classes.stackedTextField}`}
+                name="sourceOther"
+                label={form.sourceOther.label}
+                placeholder={form.sourceOther.placeholder}
+              />
+            )}
+          </Box>
+
+          <Box className={classes.consentFields}>
             <FormControlLabel
               control={<Checkbox name="acceptedTerms" color="primary" />}
               classes={{ root: classes.checkboxControl, label: classes.checkboxLabel }}
@@ -193,26 +262,6 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
               label={<Typography style={{ fontSize: 14, fontWeight: 700 }}>{form.notRobot}</Typography>}
               style={{ marginTop: 4 }}
             />
-          </Box>
-
-          <Box className={classes.formColumn}>
-            <Typography style={{ fontWeight: 700, marginBottom: 8 }}>{form.sourceQuestion}</Typography>
-            <FormControl component="fieldset" style={{ width: "100%" }}>
-              <RadioGroup name="source" value={selectedSource} onChange={onSourceChange}>
-                {form.sourceOptions.map((option) => (
-                  <FormControlLabel
-                    key={option.value}
-                    value={option.value}
-                    control={<Radio color="primary" />}
-                    label={<Typography style={{ lineHeight: 1.5 }}>{option.label}</Typography>}
-                    style={{ marginLeft: 0, marginRight: 0, width: "100%" }}
-                  />
-                ))}
-              </RadioGroup>
-              {selectedSource === "other" && (
-                <AppTextField className={classes.textField} name="sourceOther" label={form.sourceOther.label} placeholder={form.sourceOther.placeholder} />
-              )}
-            </FormControl>
           </Box>
         </Box>
 
@@ -236,7 +285,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
   );
 };
 
-export default function RegisterPage({ t, language, onLanguageChange }: PageProps) {
+export default function SignUpPage({ t, language, onLanguageChange }: PageProps) {
   const classes = useStyles();
   const [selectedSource, setSelectedSource] = useState("google");
 

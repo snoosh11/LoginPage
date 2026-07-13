@@ -100,6 +100,14 @@ const uk = {
     successMessage: "Інструкцію для скидання пароля відправлено на пошту",
     backToLogin: "Повернутися до входу",
   },
+  emailConfirmed: {
+    title: "Пошту підтверджено",
+    description:
+      "E-mail успішно підтверджено. Тепер ви можете увійти в систему та почати користуватись Voopty.",
+    login: "Увійти",
+    loginProblem: "Не вдається увійти?",
+    contactSupport: "Звернутися в підтримку",
+  },
   termsAndConditions: {
     eyebrow: "Умови користування",
     title:
