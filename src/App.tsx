@@ -3,8 +3,9 @@ import { BrowserRouter, Redirect, Route, Switch } from "react-router-dom";
 import { CssBaseline, ThemeProvider } from "@material-ui/core";
 import theme from "./theme";
 import LoginPage from "./LoginPage";
-import RegisterPage from "./RegisterPage";
+import SignUpPage from "./SignUpPage";
 import ForgotPasswordPage from "./ForgotPasswordPage";
+import EmailConfirmedPage from "./EmailConfirmedPage";
 import TermsAndConditionsPage from "./TermsAndConditionsPage";
 import { locales } from "./locales";
 import type { LanguageCode } from "./types";
@@ -31,7 +32,17 @@ export default function App() {
           <Route
             path="/register"
             render={() => (
-              <RegisterPage
+              <SignUpPage
+                t={t}
+                language={language}
+                onLanguageChange={setLanguage}
+              />
+            )}
+          />
+          <Route
+            path="/email-confirmed"
+            render={() => (
+              <EmailConfirmedPage
                 t={t}
                 language={language}
                 onLanguageChange={setLanguage}
